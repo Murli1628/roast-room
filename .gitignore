@@ -9,3 +9,20 @@ build/
 sessions/*
 !sessions/.gitkeep
 !sessions/*example*/
+
+# your source photos for portraits stay on your machine
+photos/
+
+# downloaded MediaPipe models (scripts/cartoonify.py fetches them)
+scripts/models/
+
+# portraits made from your own photos stay on your machine (make them with scripts/cartoonify.py)
+app/public/portraits/kamath-*.png
+app/public/portraits/vembu-*.png
+app/public/portraits/kunal-*.png
+app/public/portraits/murthy-*.png
+app/public/portraits/nayar-*.png
+app/public/portraits/bansal-*.png
+app/public/portraits/mittal-*.png
+app/public/portraits/aman-*.png
+roast-room-india-council.zip

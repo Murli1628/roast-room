@@ -39,6 +39,7 @@ Read the decision, then pick from every seat in `roster.json`:
 - The seat most likely to disagree with the rest, so the council argues instead of agreeing.
 - Leave out seats whose pillar barely touches the decision. Two seats with close pillars (Martell and Leila Hormozi on people, Hormozi and Codie Sanchez on deals) sit together only when they would disagree.
 - Five to seven seats for a full council, four for `--quick`.
+- **Indian council.** When `roster.json` has `"region": "india"`, recommend only from the default board (the eight Indian seats) unless the user names other seats or asks for the original advisors. Kamath is the downside seat on this board.
 
 ### Ask
 
@@ -135,3 +136,5 @@ Run the same protocol sequentially yourself. For each seat, read `.claude/agents
 - `roster.json`: every seat (key, name, pillar, the question it owns, scorecard dimension, color) and the default board. `/newroaster` adds seats; `/roast-room board` changes the board.
 - Agents: `.claude/agents/council-<key>.md`, one per seat in the roster.
 - The room app: `app/` (start at the project `README.md`).
+
+

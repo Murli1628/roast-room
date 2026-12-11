@@ -241,8 +241,10 @@ function bindUI() {
     const prompt = $("#prompt").value.trim();
     if (prompt.length < 10) return toast("Give the council a real decision, at least a sentence.");
     const mode = $('input[name="mode"]:checked').value;
+    const lang = $('input[name="replyLang"]:checked')?.value === "hi" ? "hi" : "en";
+    mic.stop();
     $("#convene").disabled = true;
-    const r = await fetch("/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt, mode }) });
+    const r = await fetch("/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt, mode, lang }) });
     const j = await r.json();
     $("#convene").disabled = false;
     if (!r.ok) return toast(j.error || "Could not start the council.");
@@ -283,7 +285,21 @@ function bindUI() {
     $$(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   }));
   $("#skipBtn").addEventListener("click", () => player.skip());
+  voice.init();
+  mic.init();
+  // reply language: remembered between visits
+  const reply = pref.get("replyLang", "en");
+  $$('input[name="replyLang"]').forEach((i) => {
+    i.checked = i.value === reply;
+    i.addEventListener("change", () => i.checked && pref.set("replyLang", i.value));
+  });
 }
+
+// small settings remembered in localStorage (quietly does nothing where storage is blocked)
+const pref = {
+  get(k, d) { try { return localStorage.getItem("rr." + k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("rr." + k, v); } catch { /* private mode */ } },
+};
 
 // ------------------------------------------------------------- the player
 // Every event goes through one ordered queue. Seats speak one at a time, at a
@@ -309,8 +325,8 @@ const player = {
     return new Promise((res) => { const t = setTimeout(() => { this.timers.delete(o); res(); }, ms / this.speed); const o = { t, res }; this.timers.add(o); });
   },
   flushTimers() { for (const o of this.timers) { clearTimeout(o.t); o.res(); } this.timers.clear(); },
-  skip() { this.fast = true; this.flushTimers(); },
-  reset() { this.epoch++; this.q.length = 0; this.fast = true; this.flushTimers(); this.busy = false; this.fast = false; this.info(); },
+  skip() { this.fast = true; this.flushTimers(); voice.stop(); },
+  reset() { voice.stop(); this.epoch++; this.q.length = 0; this.fast = true; this.flushTimers(); this.busy = false; this.fast = false; this.info(); },
   info() {
     const waiting = this.q.filter((e) => e.type === "seat_done").length;
     $("#queueInfo").textContent = waiting ? `${waiting} lines up next` : "";
@@ -457,7 +473,7 @@ function onRoundStart(round) {
 const clean = (t) => String(t || "").replace(/\s*\((?:S\d+|source[^)]*)[^)]*\)/gi, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 
 function firstSentences(t, max) {
-  const parts = t.match(/[^.!?]+[.!?]+["”)]?\s*|[^.!?]+$/g) || [t];
+  const parts = t.match(/[^.!?।]+[.!?।]+["”)]?\s*|[^.!?।]+$/g) || [t];
   let out = "";
   for (const p of parts) { if (out && (out + p).length > max) break; out += p; }
   return shorten(out.trim(), max + 40);
@@ -533,7 +549,10 @@ async function speak(key, text, { tag = "", target = null, sub = "" } = {}) {
   const words = text.split(" ").filter(Boolean);
   p.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span> `).join("");
   const spans = $$(".w", p);
-  for (let i = 0; i < words.length; i++) {
+  // with the speaker on, the seat's voice drives the mouth and the words; if speech can't start
+  // (no voices, the browser blocked it), the silent animation below runs as before
+  const spoke = voice.on && !player.fast && await voice.say(key, words, spans);
+  for (let i = 0; i < words.length && !spoke; i++) {
     if (player.fast) break;
     const w = words[i];
     spans[i].classList.add("on");
@@ -542,13 +561,206 @@ async function speak(key, text, { tag = "", target = null, sub = "" } = {}) {
     const per = dur / (shapes.length + 1);
     for (const sh of shapes) { setShape(key, sh); await player.sleep(per); }
     setShape(key, "base");
-    await player.sleep(per + (/[.!?]["”)]?$/.test(w) ? 340 : /[,;:]$/.test(w) ? 170 : 25));
+    await player.sleep(per + (/[.!?।]["”)]?$/.test(w) ? 340 : /[,;:]$/.test(w) ? 170 : 25));
   }
   spans.forEach((s) => s.classList.add("on"));
   setShape(key, "base");
   $("#capSub").innerHTML = sub;
   await player.sleep(1300);
 }
+
+// ------------------------------------------------------------- voices (free: the browser's own speechSynthesis)
+// One stock system voice per seat, told apart by gender hint, which voice in the list, pitch and pace.
+// These are generic built-in voices; none of them is meant to sound like the real person.
+// g: which pool to pick from (m, f); n: which voice in that pool, when the system has several.
+const SEAT_VOICES = {
+  aman:   { g: "m", n: 0, pitch: 1.12, rate: 1.1 },
+  bansal: { g: "m", n: 1, pitch: 1.02, rate: 1.0 },
+  kamath: { g: "m", n: 2, pitch: 0.94, rate: 0.97 },
+  kunal:  { g: "m", n: 3, pitch: 1.06, rate: 1.14 },
+  mittal: { g: "m", n: 4, pitch: 0.86, rate: 1.03 },
+  murthy: { g: "m", n: 5, pitch: 0.78, rate: 0.86 },
+  nayar:  { g: "f", n: 0, pitch: 1.04, rate: 0.98 },
+  vembu:  { g: "m", n: 6, pitch: 0.92, rate: 0.9 },
+};
+// Voice names don't carry a gender field, so sort by the names the common Indian voices use.
+const FEMALE_VOICE = /female|woman|neerja|heera|swara|kalpana|aarohi|ananya|kavya|lekha|veena|aditi|raveena|zira|हिन्दी/i;
+const MALE_VOICE = /\bmale\b|\bman\b|prabhat|ravi|hemant|madhur|aarav|kunal|rehaan|arjun|rishi/i;
+const DEVANAGARI = /[ऀ-ॿ]/;
+
+const voice = {
+  on: false, list: [], current: null, warned: false,
+  get ok() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; },
+
+  init() {
+    const btn = $("#voiceBtn");
+    if (!this.ok) return; // the toggle stays hidden in browsers without speech
+    btn.hidden = false;
+    const load = () => { this.list = speechSynthesis.getVoices(); };
+    load();
+    speechSynthesis.addEventListener?.("voiceschanged", load);
+    this.set(pref.get("voice", "off") === "on");
+    btn.addEventListener("click", () => {
+      this.set(!this.on);
+      pref.set("voice", this.on ? "on" : "off");
+      if (this.on && !this.list.length) load();
+      if (!this.on) this.stop();
+    });
+  },
+
+  set(on) {
+    this.on = on;
+    $("#voiceBtn").setAttribute("aria-pressed", String(on));
+    $("#voiceLabel").textContent = on ? "Voice on" : "Voice off";
+  },
+
+  stop() { if (this.ok) speechSynthesis.cancel(); },
+
+  /** Pick a voice for a seat in a language: that language first, then any Indian English, then any English. */
+  pick(key, lang) {
+    const m = SEAT_VOICES[key] || this.fallback(key);
+    const norm = (v) => v.lang.replace("_", "-").toLowerCase();
+    const tiers = lang === "hi-IN"
+      ? [(v) => norm(v) === "hi-in", (v) => norm(v) === "en-in"]
+      : [(v) => norm(v) === "en-in", (v) => norm(v).startsWith("en")];
+    for (const t of tiers) {
+      // natural/online voices sound far better, so they go first
+      const pool = this.list.filter(t).sort((a, b) => /natural|online/i.test(b.name) - /natural|online/i.test(a.name));
+      if (!pool.length) continue;
+      const byGender = pool.filter((v) => (m.g === "f" ? FEMALE_VOICE : MALE_VOICE).test(v.name) && !(m.g === "m" && FEMALE_VOICE.test(v.name)));
+      const from = byGender.length ? byGender : pool;
+      return { v: from[m.n % from.length], m };
+    }
+    return { v: null, m };
+  },
+
+  // a seat outside the map (the original advisors, or one added later) still gets its own pitch and pace
+  fallback(key) {
+    let h = 0;
+    for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return { g: "", n: h % 7, pitch: 0.85 + (h % 31) / 100, rate: 0.94 + (h % 15) / 100 };
+  },
+
+  /**
+   * Read the words aloud and move the mouth while the voice talks. Resolves true when the line was
+   * spoken (or skipped), false when speech never started, so the caller can fall back to the silent animation.
+   */
+  say(key, words, spans) {
+    if (!this.ok) return Promise.resolve(false);
+    const text = words.join(" ");
+    const lang = DEVANAGARI.test(text) ? "hi-IN" : "en-IN";
+    const { v, m } = this.pick(key, lang);
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang;
+    u.pitch = m.pitch;
+    u.rate = Math.min(2.4, m.rate * player.speed);
+    // where each word starts, to light it up on the voice's word boundaries
+    const starts = []; let pos = 0;
+    for (const w of words) { starts.push(pos); pos += w.length + 1; }
+    const est = Math.max(1200, (text.length / (13 * u.rate)) * 1000); // rough spoken length, for voices with no word events
+    const flaps = ["open", "mid", "open", "base", "mid", "base"];
+
+    return new Promise((resolve) => {
+      let started = false, done = false, boundaries = false, t0 = 0, f = 0;
+      const light = (upTo) => { for (let j = 0; j <= upTo && j < spans.length; j++) spans[j].classList.add("on"); };
+      const tick = setInterval(() => {
+        if (!started) return;
+        setShape(key, flaps[f++ % flaps.length]); // open and mid frames only while the voice is speaking
+        if (!boundaries) light(Math.floor(((Date.now() - t0) / est) * spans.length));
+      }, 115);
+      const finish = (spoke) => {
+        if (done) return;
+        done = true;
+        clearInterval(tick); clearTimeout(startGuard); clearTimeout(endGuard);
+        if (this.current === u) this.current = null;
+        setShape(key, "base");
+        resolve(spoke);
+      };
+      // some browsers never fire start (no voices, blocked); some never fire end on long lines
+      const startGuard = setTimeout(() => { if (!started) { speechSynthesis.cancel(); finish(false); } }, 2500);
+      const endGuard = setTimeout(() => { speechSynthesis.cancel(); finish(true); }, est * 3 + 6000);
+      u.onstart = () => { started = true; t0 = Date.now(); };
+      u.onboundary = (e) => {
+        if (e.name && e.name !== "word") return;
+        boundaries = true;
+        let i = 0;
+        while (i + 1 < starts.length && starts[i + 1] <= e.charIndex) i++;
+        light(i);
+      };
+      u.onend = () => finish(true);
+      u.onerror = (e) => {
+        if (e.error === "not-allowed" && !this.warned) {
+          this.warned = true;
+          toast("Click anywhere on the page once so the room can speak. Chrome blocks sound until you do.");
+        }
+        finish(started || e.error === "interrupted" || e.error === "canceled");
+      };
+      this.current = u;
+      speechSynthesis.cancel(); // clear anything stale so lines never overlap
+      speechSynthesis.speak(u);
+    });
+  },
+};
+
+// ------------------------------------------------------------- voice typing (free: the browser's speech recognition)
+const mic = {
+  rec: null, listening: false,
+  init() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const lang = pref.get("micLang", "hi-IN");
+    $$('input[name="micLang"]').forEach((i) => {
+      i.checked = i.value === lang;
+      i.addEventListener("change", () => { if (i.checked) { pref.set("micLang", i.value); this.stop(); } });
+    });
+    if (!SR) {
+      $("#micBtn").hidden = true;
+      $("#micLangWrap").hidden = true;
+      $("#micNote").hidden = false;
+      return;
+    }
+    this.SR = SR;
+    $("#micBtn").addEventListener("click", () => (this.listening ? this.stop() : this.start()));
+  },
+
+  start() {
+    const box = $("#prompt");
+    const rec = new this.SR();
+    rec.lang = $('input[name="micLang"]:checked')?.value || "hi-IN"; // hi-IN also takes Hinglish
+    rec.continuous = true;
+    rec.interimResults = true;
+    // what was already typed stays; speech is added after it
+    const base = box.value && !/\s$/.test(box.value) ? box.value + " " : box.value;
+    rec.onresult = (e) => {
+      let said = "";
+      for (let i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+      box.value = base + said.trim();
+      box.scrollTop = box.scrollHeight;
+    };
+    rec.onerror = (e) => {
+      const why = {
+        "not-allowed": "The microphone is blocked. Allow it in the address bar, then try again.",
+        "service-not-allowed": "The microphone is blocked. Allow it in the address bar, then try again.",
+        "network": "Voice typing needs an internet connection in this browser. Use Chrome or Edge.",
+        "audio-capture": "No microphone found.",
+        "language-not-supported": "This browser can't type that language. Try English.",
+      }[e.error];
+      if (why) toast(why);
+    };
+    rec.onend = () => { this.listening = false; this.rec = null; this.show(); box.focus(); };
+    try { rec.start(); } catch { return; }
+    this.rec = rec;
+    this.listening = true;
+    this.show();
+  },
+
+  stop() { this.rec?.stop(); },
+
+  show() {
+    const b = $("#micBtn");
+    b.setAttribute("aria-pressed", String(this.listening));
+    b.setAttribute("aria-label", this.listening ? "Stop listening" : "Speak your decision");
+  },
+};
 
 // idle blinking for everyone, so the room feels alive between lines
 const blinking = new Set();

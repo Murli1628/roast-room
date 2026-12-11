@@ -1,5 +1,14 @@
 # Roast Room
 
+> **Indian Council edition.** This fork, by [Murli1628](https://github.com/Murli1628), adds a council of eight Indian founders to Roast Room. It's built on [Roast Room](https://github.com/nateherkai/roast-room) by AI Automation Society (MIT licence). See [INDIA-COUNCIL.md](INDIA-COUNCIL.md) for setup.
+>
+> - **8 Indian advisor agents:** Nithin Kamath, Sridhar Vembu, Kunal Shah, Narayana Murthy, Falguni Nayar, Peyush Bansal, Anupam Mittal and Aman Gupta. Each has a sourced brain built from public interviews, talks and posts, and every direct quote is checked word for word against its source.
+> - **Honesty rules:** agents only quote verified lines, say they are simulations, and describe real people's history in the third person.
+> - **Free talking portraits:** `scripts/cartoonify.py` (OpenCV and MediaPipe, runs locally) turns your own photos into cartoon base, mouth and blink frames. Portraits aren't included; make your own.
+> - **Voices and Hindi:** browser voices per advisor (Indian English and Hindi), a microphone for voice typing in Hindi or English, and replies in Hindi.
+>
+> The advisors are AI simulations built from each person's public work. They are not the people and don't speak for them, and nothing here is financial advice.
+
 ![The Roast Room](docs/room.jpg)
 
 Bring a hard business decision and a council of AI advisors argues it out, then hands you a scored verdict and a one-click PDF. Twelve advisors ship with it, each built from that person's public work: their letters, essays, talks, and videos. For each question, the Chair recommends who should sit on the council and you confirm. The council runs in Claude Code, and a small local web app shows them around a table talking it through. Want someone else at the table? Type `/newroaster` and a name, and Claude builds that advisor the same way.

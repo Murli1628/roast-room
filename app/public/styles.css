@@ -208,6 +208,26 @@ button { font: inherit; cursor: pointer; }
 }
 .composer textarea::placeholder { color: var(--ink-mute); }
 .composer textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, .18); }
+/* voice typing: the mic sits in the textarea's corner; language pickers sit under it */
+.prompt-box { position: relative; }
+.prompt-box textarea { padding-right: 52px; display: block; }
+.mic {
+  position: absolute; right: 9px; bottom: 9px; width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--hairline-strong); color: var(--ink-soft); padding: 0; transition: background .2s, color .2s, border-color .2s;
+}
+.mic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.mic:hover { color: var(--ink); border-color: var(--accent); }
+.mic[aria-pressed="true"] { background: #ef4444; border-color: #ef4444; color: #fff; animation: micPulse 1.3s ease-in-out infinite; }
+@keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .45); } 50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); } }
+.lang-row { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; font-size: 12px; }
+.lang { display: inline-flex; align-items: center; gap: 4px; }
+.lang-label { color: var(--ink-mute); margin-right: 2px; }
+.lang label { cursor: pointer; }
+.lang input { position: absolute; opacity: 0; pointer-events: none; }
+.lang input + span { display: block; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--hairline-strong); color: var(--ink-soft); font-weight: 600; }
+.lang input:checked + span { background: #ffffff; border-color: #ffffff; color: #07121c; }
+.lang input:focus-visible + span { outline: 2px solid var(--accent); }
+.mic-note { color: var(--ink-mute); cursor: help; border-bottom: 1px dotted var(--ink-mute); }
 .samples { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .samples button {
   background: rgba(255, 255, 255, .04); color: var(--ink-soft); border: 1px solid var(--hairline-strong);
@@ -274,6 +294,15 @@ button { font: inherit; cursor: pointer; }
 .speed button[aria-pressed="true"] { background: #ffffff; color: #07121c; }
 .skip { color: var(--ink-soft); border: 1px solid var(--hairline-strong); }
 .skip:hover, .speed button:hover { color: var(--ink); }
+.voice-toggle { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 1px solid var(--hairline-strong); color: var(--ink-mute); font-size: 12px; font-weight: 600; padding: 4px 10px 4px 8px; border-radius: 999px; white-space: nowrap; }
+.voice-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.voice-toggle svg path:first-child { fill: currentColor; }
+.voice-toggle .wave { display: none; }
+.voice-toggle[aria-pressed="true"] { color: #07121c; background: #ffffff; border-color: #ffffff; }
+.voice-toggle[aria-pressed="true"] .wave { display: inline; }
+.voice-toggle[aria-pressed="true"] .cross { display: none; }
+.voice-toggle:hover { color: var(--ink); }
+.voice-toggle[aria-pressed="true"]:hover { color: #07121c; }
 
 /* ---------------- side panel ---------------- */
 .panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r); position: sticky; top: 72px; max-height: calc(100vh - 92px); display: flex; flex-direction: column; overflow: hidden; }

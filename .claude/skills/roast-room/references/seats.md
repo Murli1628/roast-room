@@ -58,3 +58,11 @@ On-call seats (in `roster.json`, off the default board; the Chair recommends the
 - Leila Hormozi and Alex Hormozi are different seats and different people. Name them "Leila" and "Hormozi".
 
 If Round 1 comes back unanimous, the Chair should be suspicious and press the seat whose pillar is most at risk in Round 2.
+
+
+- Kamath and Vembu (bootstrap, survive, stay independent) against Mittal and Aman (big market, raise, spend on reach).
+- Kunal (is the product a Delta 4 leap) against Aman (sell it with price position and influencers).
+- Murthy (data, fairness, governance first) against Mittal and Aman (speed, valuation, hype).
+- Bansal (retain existing customers) against Aman (acquire new ones cheaply).
+- Nayar (trust, no discounting, ten-year patience) against Mittal (is the market big enough to matter).
+- Vembu (R&D and the long haul) against Kunal and Aman (consumer growth now).

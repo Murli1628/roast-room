@@ -27,9 +27,9 @@ function slugify(t) {
   return (t || "council").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "council";
 }
 
-function newSession(prompt, mode) {
+function newSession(prompt, mode, lang) {
   const id = `${new Date().toISOString().slice(0, 10)}-${Date.now().toString(36)}`;
-  const s = { id, prompt, mode, status: "running", events: [], subs: new Set(), started: Date.now(), state: {} };
+  const s = { id, prompt, mode, lang, status: "running", events: [], subs: new Set(), started: Date.now(), state: {} };
   sessions.set(id, s);
   return s;
 }
@@ -55,6 +55,13 @@ function briefBlock(st) {
   return `THE DECISION: ${st.decision}\n\nOPTIONS:\n${opts}\n\n${st.brief}\n\nAssumptions the Chair made (marked as assumed; challenge them if they matter):\n${st.assumptions.map((a) => `- ${a}`).join("\n")}`;
 }
 const optLine = (st) => st.options.map((o) => `${o.id} n/10`).join(" · ");
+
+// "Reply in: Hindi" in the room adds this to every seat prompt. The field labels and the fixed
+// words the parser reads (stance, vote, ruin risk, door, moved) stay in English so scoring still works.
+const HINDI_LINE = `
+
+LANGUAGE: Answer in simple Hindi, in Devanagari script, the way a founder talks, not formal or literary Hindi. Keep every field label exactly as written above, in English (SEAT:, STANCE:, OPTION SCORES:, and the rest). Keep the fixed choices in English too: the stance words, the vote words, none/possible/likely, one-way/two-way, and yes/no after MOVED. Keep option letters and seat names in English. Write every number in digits (₹40,000, 20%, 7/10). Keep any direct quote from your brain in its original English, word for word, with its source id.`;
+const langLine = (st) => (st.lang === "hi" ? HINDI_LINE : "");
 
 function round1Prompt(st, seat) {
   const w = st.weights[seat.key];
@@ -87,7 +94,7 @@ WHAT WOULD CHANGE MY MIND: a concrete fact or number.
 WHAT I'D DO THIS WEEK: one action.
 QUESTION FOR THE FOUNDER: the one question you would ask before signing off.
 
-Rules: argue from your pillar first. Use real numbers when the brief has them, and say which numbers you are assuming. Quote only verbatim lines from your brain, with the source id. Do not hedge to sound balanced; the Chair balances the council.`;
+Rules: argue from your pillar first. Use real numbers when the brief has them, and say which numbers you are assuming. Quote only verbatim lines from your brain, with the source id. Do not hedge to sound balanced; the Chair balances the council.${langLine(st)}`;
 }
 
 function cardsBlock(st, round) {
@@ -124,7 +131,7 @@ RUIN RISK: none | possible | likely
 MOVED: no | yes, from X to Y, because ...
 MY CONDITIONS FOR YES: up to three, concrete and checkable (a number, a date, a test result).
 
-Rules: engage the actual arguments on the table. Move only for a better argument, never to be agreeable. If everyone agrees with you, attack the weakest part of your own case.`;
+Rules: engage the actual arguments on the table. Move only for a better argument, never to be agreeable. If everyone agrees with you, attack the weakest part of your own case.${langLine(st)}`;
 }
 
 function round3Prompt(st, seat) {
@@ -156,7 +163,7 @@ OPTION SCORES: ${optLine(st)}   (given the resolution's conditions)
 FINAL SCORE: n/10   (your support for the draft resolution as written)
 FINAL PILLAR SCORE: n/10
 AMENDMENT OR DISSENT: one or two sentences. Blank if you endorse.
-ONE LINE FOR THE FOUNDER: the thing from your pillar they must not forget.`;
+ONE LINE FOR THE FOUNDER: the thing from your pillar they must not forget.${langLine(st)}`;
 }
 
 // ---------------------------------------------------------------- scoring
@@ -330,8 +337,8 @@ async function roundAll(s, st, round, promptFn) {
   emit(s, "round_done", { round, scores });
 }
 
-export function startCouncil(prompt, mode = "full") {
-  const s = newSession(prompt, mode);
+export function startCouncil(prompt, mode = "full", lang = "en") {
+  const s = newSession(prompt, mode, lang === "hi" ? "hi" : "en");
   run(s).catch((e) => {
     s.status = "error";
     emit(s, "error", { error: String(e.message || e) });
@@ -346,7 +353,7 @@ async function run(s) {
   // (there is no one to ask in the room, so "ask" picks like "auto" here)
   loadRoster();
   const pick = BOARD.mode !== "default";
-  const st = (s.state = { prompt: s.prompt, mode: s.mode, pick, board: pick ? SEATS.map((x) => x.key) : defaultBoard(), cards: { 1: {}, 2: {}, 3: {} }, scores: {}, rounds: [] });
+  const st = (s.state = { prompt: s.prompt, mode: s.mode, lang: s.lang, pick, board: pick ? SEATS.map((x) => x.key) : defaultBoard(), cards: { 1: {}, 2: {}, 3: {} }, scores: {}, rounds: [] });
   emit(s, "phase", { phase: "setup", label: "The Chair is reading your question" });
   const setup = await chairSetup(st);
   Object.assign(st, {
@@ -443,7 +450,7 @@ export function save(s) {
     const st = s.state || {};
     const dir = path.join(SESSIONS_DIR, `${s.id.slice(0, 10)}-${slugify(st.title || s.prompt)}`);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "events.json"), JSON.stringify({ id: s.id, prompt: s.prompt, mode: s.mode, status: s.status, title: st.title, events: s.events }, null, 1));
+    fs.writeFileSync(path.join(dir, "events.json"), JSON.stringify({ id: s.id, prompt: s.prompt, mode: s.mode, lang: s.lang, status: s.status, title: st.title, events: s.events }, null, 1));
     if (st.options) {
       const lines = [`# ${st.title}`, "", `Asked: ${s.prompt}`, "", st.brief, "", "Options:", ...st.options.map((o) => `- ${o.id}: ${o.label}`), "", "Assumptions:", ...(st.assumptions || []).map((a) => `- ${a}`), "", "| Seat | Weight | Reason |", "|---|---|---|", ...st.seats.map((k) => `| ${byKey[k].short} | ${st.weights[k].weight} | ${st.weights[k].reason} |`)];
       fs.writeFileSync(path.join(dir, "brief.md"), lines.join("\n") + "\n");

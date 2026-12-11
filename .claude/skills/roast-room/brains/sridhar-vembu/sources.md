@@ -1,0 +1,84 @@
+# Sources: Sridhar Vembu
+
+78 sources (51 web, 27 video), 2,56,652 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+
+Format: id | title | url | date | words
+
+- S001 | ‘If you don’t invest in R&D, you won’t have long term growth,’ says Zoho Corp's boss Sridhar Vembu - BusinessToday | https://www.businesstoday.in/magazine/interview/story/if-you-dont-invest-in-rd-you-wont-have-long-term-growth-says-zoho-corps-boss-sridhar-vembu-381656-2023-05-17 | 2023-05-17 | 2770
+- S002 | "Money Always Comes With Strings Attached" | https://india.entrepreneur.com/en-in/growth-strategies/money-always-comes-with-strings-attached/282535 | 2016-09-18 | 771
+- S003 | Zoho Beyond The Bustling City: Outlook Business | https://www.outlookbusiness.com/the-big-story/lead-story/zoho-beyond-the-bustling-city-6671 | 2022-12-01 | 1424
+- S004 | - BW Businessworld | https://businessworld.in/article/ai-m-high-india-sridhar-vembu-474702 | undated | 1861
+- S005 | Sridhar Vembu: How He Bootstrapped Zoho to $1 Billion Without Investors - Thought Economics | https://thoughteconomics.com/sridhar-vembu/ | 2023-09-01 | 2338
+- S006 | Grassroots Capitalism | https://openthemagazine.com/features/business/grassroots-capitalism | 2019-03-06 | 2218
+- S007 | The Bootstrapped Billionaire: Zoho Corporation Co-Founder And CEO Sridhar Vembu | https://mena.entrepreneur.com/leadership/the-bootstrapped-billionaire-zoho-corporation-co-founder/448125 | 2023-03-23 | 2376
+- S008 | Why We Haven't Taken Venture Capital | https://www.zoho.com/blog/general/why-we-haven-t-taken-venture-capital.html | 2010-06-07 | 524
+- S009 | They Acquire, Acquire, Acquire While We Build, Build, Build | https://www.zoho.com/blog/general/they-acquire-acquire-acquire-while-we-build-build-build.html | 2013-06-04 | 918
+- S010 | Companies Don't Get Killed by Competition, They Commit Suicide | https://www.zoho.com/blog/general/companies-don-t-get-killed-by-competition-they-commit-suicide.html | 2009-07-16 | 968
+- S011 | Why Sky-High Valuations Can Make it Difficult to Actually Run a Business | https://www.zoho.com/blog/general/why-sky-high-valuations-make-it-difficult-to-actually-run-a-business.html | 2009-09-24 | 581
+- S012 | Why I Am a Businessman and Why My Employees Are My Heroes | https://www.zoho.com/blog/general/why-i-am-a-businessman-and-why-my-employees-are-my-heroes.html | 2011-11-02 | 617
+- S013 | Why IT Happened in Southern India, an Unorthodox Explanation | https://www.zoho.com/blog/general/why-it-happened-in-southern-india-an-unorthodox-explanation.html | 2009-07-26 | 1821
+- S014 | The meaning of Chandrayaan 3 and the twin goals of R&D and Rural Development | https://www.zoho.com/blog/general/the-meaning-of-chandrayaan-3-and-the-twin-goals-of-r-d-and-rd.html | 2023-08-24 | 903
+- S015 | 25 years of Zoho | https://www.zoho.com/blog/general/25-years-of-zoho.html | 2021-03-16 | 1235
+- S016 | Grades Measure Test-Taking Skills and Interviews Measure Interviewing Skills | https://www.zoho.com/blog/general/grades-measure-test-taking-skills-and-interviews-measure-interviewing-skills.html | 2013-06-20 | 1015
+- S017 | WSJ: "India Graduates Millions But Too Few Are Fit to Hire" - Yes, But ..... | https://www.zoho.com/blog/general/wsj-india-graduates-millions-but-too-few-are-fit-to-hire-yes-but.html | 2011-04-05 | 762
+- S018 | Mish on Zoho's Recruitment System | https://www.zoho.com/blog/general/mish-on-zohos-recruitment-system.html | 2010-07-05 | 404
+- S019 | The Real Cost of Acquisitions: the Zimbra Story | https://www.zoho.com/blog/general/the-real-cost-of-acquisitions-the-zimbra-story.html | 2009-09-21 | 492
+- S020 | Getting Out of The "Inevitable Monopoly" Mindset | https://www.zoho.com/blog/general/getting-out-of-the-inevitable-monopoly-mindset.html | 2010-10-20 | 830
+- S021 | The Product Business is Like the Movie Business | https://www.zoho.com/blog/general/dropbox-the-product-business-is-like-the-movie-business.html | 2011-10-19 | 458
+- S022 | How a Cancelled Project at StorageTek Led to Zoho CRM | https://www.zoho.com/blog/general/how-a-cancelled-project-at-storagetek-led-to-zoho-crm.html | 2011-10-28 | 768
+- S023 | Economics of Cloud Services | https://www.zoho.com/blog/general/economics-of-cloud-services.html | 2009-07-28 | 697
+- S024 | Pruning The Garden: Saying Goodbye to a Few Zoho Services | https://www.zoho.com/blog/general/pruning-garden-goodbye-zoho-services.html | 2012-07-06 | 257
+- S025 | Huge Unlocked Potential in Academic Research? Not So Fast ... | https://www.zoho.com/blog/general/huge-unlocked-potential-in-academic-research-not-so-fast.html | 2009-09-29 | 576
+- S026 | If you have a smart enemy and a dumb friend ... | https://www.zoho.com/blog/general/if-you-have-a-smart-enemy-and-a-dumb-friend.html | 2011-09-06 | 87
+- S027 | Zoho’s Sridhar Vembu On Zia Chat, AI Agents And The Future Of Enterprise Software | https://www.youtube.com/watch?v=YIf7s8ckF5o | 2026-09-24 | 2665
+- S028 | Sridhar Vembu: "Artificial Intelligence is already a Commodity" / Zoho Zia Chat | https://www.youtube.com/watch?v=tNdS7dmD2AI | 2026-09-24 | 3112
+- S029 | Sridhar Vembu: India Should Not Chase the Trillion-Dollar AI Bubble | https://www.youtube.com/watch?v=WwbPcDqRSuw | 2026-09-25 | 3237
+- S030 | AI Keynote: Sridhar Vembu / #ZoholicsIndia25 | https://www.youtube.com/watch?v=df4onYIfTwo | 2025-11-17 | 4496
+- S031 | ZOHO’s Sridhar Vembu Exclusive With Arnab: Will AI Take Up All The Jobs? / AI Summit | https://www.youtube.com/watch?v=r0exvGkKyS0 | 2026-02-18 | 4514
+- S032 | Sridhar Vembu on Zoho, Arattai. Swadeshi Tech, AI, and India’s Digital Future / Exclusive Interview | https://www.youtube.com/watch?v=lYpl7U-_hPc | 2025-10-12 | 6122
+- S033 | Ep: 10: Sridhar Vembu / Can India Build Its Own AI Destiny | https://www.youtube.com/watch?v=gM9fHI7bGwo | 2026-05-21 | 5704
+- S034 | Zoho’s Sridhar Vembu With Arnab: Flipping the Script on India’s Rise as a Superpower (Transcript): The Singju Post | https://singjupost.com/zohos-sridhar-vembu-with-arnab-flipping-the-script-on-indias-rise-as-a-superpower-transcript/ | 2025-10-06 | 8955
+- S035 | Transcript: Zoho Founder Sridhar Vembu’s Remarks At ImagiNxt 2026 Summit: The Singju Post | https://singjupost.com/transcript-zoho-founder-sridhar-vembus-remarks-at-imaginxt-2026-summit/ | 2026-05-25 | 12339
+- S038 | Executive Intelligence podcast - Zoho co-Founder and Chief Scientist Sridhar Vembu on what AI means for software and society | https://diginomica.com/executive-intelligence-podcast-zoho-sridhar-vembu-what-ai-means-software-society | 2025-06-03 | 664
+- S039 | The ZohoDay AI review - inside Zoho's provocative AI views, and its agentic business model | https://diginomica.com/zohoday-ai-review-inside-zohos-provocative-ai-views-and-its-agentic-business-model | 2025-02-11 | 2620
+- S040 | Zoho’s Sridhar Vembu Warns Trillion-Dollar AI Investments are a Bubble | https://analyticsindiamag.com/ai-features/zohos-sridhar-vembu-warns-trillion-dollar-ai-investments-are-a-bubble | 2026-09-24 | 1254
+- S041 | We are in AD, the ‘After DeepSeek’ era: Zoho co-founder Sridhar Vembu | https://yourstory.com/2025/02/deepseek-era-chief-scientist-sridhar-vembu-zoho-artificial-intelligence | 2025-02-04 | 1094
+- S042 | AI could outperform 90% of coders in six months: Zoho's Sridhar Vembu | https://yourstory.com/2026/10/ai-could-outperform-coders-in-months-zoho-sridhar-vembu | 2026-10-13 | 1382
+- S043 | AI is doing to programmers what mechanisation did to farmers, weavers: Vembu | https://yourstory.com/2026/11/what-happened-farmers-weavers-happening-to-programmers-sridhar-vembu-ai | 2026-11-23 | 858
+- S044 | Next wave of AI is UI: Zoho’s Sridhar Vembu outlines his vision for ‘ubiquitous intelligence’ | https://yourstory.com/2026/09/ai-is-the-new-ui-zohos-sridhar-vembu-ubiquitous-intelligence | 2026-09-23 | 728
+- S045 | Sridhar Vembu says India must prioritise tech sovereignty over spending billions on GPUs | https://yourstory.com/2026/10/sridhar-vembu-india-must-prioritise-tech-sovereignty-spending-billions-gpus | 2026-10-13 | 552
+- S046 | What They Said: Sridhar Vembu of Zoho on AI | https://telecomtalk.info/sridhar-vembu-of-zoho-corporation-on-ai/1000704/ | 2025-10-13 | 1715
+- S047 | ZohoDay25: The AD Era, Build Vs. Buy, and Playing the Long Game | https://nojitter.com/ai-automation/zohoday25-the-ad-era-build-vs-buy-and-playing-the-long-game | 2025-02-13 | 2136
+- S048 | Zoho CEO Sridhar Vembu on the Long Game, Transnational Localism, and the Future of AI | https://futurumgroup.com/insights/zoho-ceo-sridhar-vembu-on-the-long-game-transnational-localism-and-the-future-of-ai/ | 2024-02-22 | 5414
+- S049 | Will AI finish white collar jobs? Zoho's Sridhar Vembu shares how he is thinking - BusinessToday | https://www.businesstoday.in/technology/story/will-ai-finish-white-collar-jobs-zohos-sridhar-vembu-shares-how-he-is-thinking-516272-2026-02-16 | 2026-02-16 | 1088
+- S050 | ‘Machine looms have arrived’: Zoho’s Sridhar Vembu on AI transforming software development - BusinessToday | https://www.businesstoday.in/technology/news/story/machine-looms-have-arrived-zohos-sridhar-vembu-on-ai-transforming-software-development-510054-2026-01-08 | 2026-01-08 | 1032
+- S051 | IT industry isn't creating enough jobs anymore: Zoho's Sridhar Vembu explains why - BusinessToday | https://businesstoday.in/jobs/story/it-isnt-creating-enough-jobs-anymore-zohos-sridhar-vembu-explains-why-546693-2026-08-02 | 2026-08-02 | 1085
+- S052 | 'Jobs Are Going to Be Created. We Just Don't Know Where': Zoho's Sridhar Vembu On AI & India's Employment Future | https://www.freepressjournal.in/tech/ai-impact-summit-delhi-2026-zoho-sridhar-vembu-job-creation | 2026-02-17 | 584
+- S053 | AI Doom Fears Overstated, Global Pause Unrealistic: Zoho Co-Founder Sridhar Vembu: Outlook Business | https://www.outlookbusiness.com/corporate/ai-doom-fears-overstated-global-pause-unrealistic-zoho-co-founder-sridhar-vembu | 2026-09-23 | 1244
+- S054 | I will never allow AI to take over my thinking or writing: Sridhar Vembu | https://thefederal.com/category/business/i-will-never-allow-ai-to-take-over-my-thinking-or-writing-sridhar-vembu-257640 | 2026-09-25 | 668
+- S055 | "The Smartest Unknown Indian Entrepreneur" Talks About How He Built Zoho Into A Bootstrapped Powerhouse - with Sridhar Vembu - Business Podcast for Startups | https://mixergy.com/interviews/sridhar-vembu/ | 2010-03-09 | 10349
+- S056 | The Contrarian | https://foundingfuel.com/article/the-contrarian | 2022-06-18 | 9194
+- S057 | R&D Revolution from Rural India: Rendezvous with Vembu - ProductNation | https://pn.ispirt.in/rd-revolution-from-rural-india-rendezvous-with-vembu/ | 2020-03-02 | 825
+- S058 | Zoho Founder Sridhar Vembu On Zoho’s 21 Years, The Culture, Anonymous Open Houses And More | https://inc42.com/features/sridhar-vembu-zoho-ama/ | 2017-08-01 | 2282
+- S059 | Want to build a billion dollar organisation without VC money? Learn from Sridhar Vembu | https://yourstory.com/2016/04/sridhar-vembu-zoho-corp | 2016-04-21 | 3490
+- S060 | The Man Behind the Largest Software Product Company in India | https://entrepreneur.com/en-in/technology/the-man-behind-the-largest-software-product-company-in-india/380151 | 2021-08-16 | 1645
+- S061 | 'The era of globalisation is coming to an end': Sridhar Vembu of Zoho | https://www.youtube.com/watch?v=QgYsl9A1oxg | 2022-06-04 | 1249
+- S062 | Designing our Own Destiny - Interview with Sridhar Vembu / Part 2 / Invest Innovate and Create | https://www.youtube.com/watch?v=cI4bDV-KOEg | 2021-01-10 | 2118
+- S063 | Interview with Padma Shri awardee Sri Sridhar Vembu - CEO,  @Zoho  Corp - Day 4 - VN 2021 | https://www.youtube.com/watch?v=FI1x53iPf1Q | 2021-02-14 | 3034
+- S064 | Exclusive Interview with Sridhar Vembu Founder, CEO of Zoho corporation | https://www.youtube.com/watch?v=h6zpPQdsy0s | 2023-03-01 | 5466
+- S066 | Zoho CEO Sridhar Vembu Interview / Finding 'Happy Medium' With Zoho Cliq, AI Models & More! | https://www.youtube.com/watch?v=xgX0yWzIL6I | 2023-10-10 | 2735
+- S067 | Zoho CEO Sridhar Vembu On AI, Work From Anywhere & More / BQ Prime | https://www.youtube.com/watch?v=7-CYJHmHsjk | 2023-04-18 | 4781
+- S068 | Tech Billionaire Sridhar Vembu On Building Zoho, Village Economy, Silicon Valley & AI #joshtalks | https://www.youtube.com/watch?v=RINKUFWzwfk | 2024-04-12 | 17872
+- S069 | From Villages to a Global Empire: Zoho’s Sridhar Vembu on India’s Innovation Story | https://www.youtube.com/watch?v=m0HFcTDZhYs | 2025-11-16 | 9284
+- S070 | Exclusive / In Conversation With Sridhar Vembu, CEO & Co-Founder, Zoho Corp | https://www.youtube.com/watch?v=dFx_dx-dT2w | 2022-12-09 | 4525
+- S071 | Sridhar Vembu (Founder & CEO, Zoho) / Ask Me Anything Session / Inc42 | https://www.youtube.com/watch?v=4jYOQ89JVlI | 2017-11-28 | 8954
+- S072 | Oleg Lights interviews billionaire bootstrapper Sridhar Vembu | https://www.youtube.com/watch?v=pwjzdWhOJOY | 2018-09-07 | 8024
+- S073 | Conversation with Sridhar Vembu(ZOHO) on BootStrapping #BootUpINDIA | https://www.youtube.com/watch?v=lXKqzWA5BUQ | 2014-09-10 | 2975
+- S074 | IITMadras - I & AR-Lessons from A Real-world Journey by Mr Shridhar vembu | https://www.youtube.com/watch?v=cs4ahyeRRvI | 2014-09-10 | 12124
+- S075 | Rural Revival and Technological Self-Reliance /  Sridhar Vembu / Zoho | https://www.youtube.com/watch?v=RmKAA1rUld8 | 2020-06-01 | 8258
+- S076 | Connect, Understand, and Revive your Cultural roots to build the nation: Sri Sridhar Vembu | https://www.youtube.com/watch?v=qFL7wqsUDc4 | 2023-10-14 | 12509
+- S077 | Zoho founder Sridhar Vembu explains why domestic wealth matters / Maktoob | https://www.youtube.com/watch?v=O7QVdghwI7Y | 2026-02-01 | 2998
+- S078 | Zoho CEO Sridhar Vembu: Social Impact in Business / CXOTalk #842 | https://www.youtube.com/watch?v=qAyLLT8QugU | 2024-07-07 | 8424
+- S079 | Sridhar Vembu of Zoho talks about training and hiring young professionals whom others disregard | https://www.youtube.com/watch?v=Zt5EMnATY_Q | 2010-06-27 | 3583
+- S080 | New Normal: Sridhar Vembu of Zoho | https://www.youtube.com/watch?v=ysP3aYi4ihw | 2020-06-03 | 5199
+- S081 | Mr. Sleeter's Neighborhood with Sridhar Vembu & Raju Vegesna - Episode 1 | https://www.youtube.com/watch?v=bsbT9noGLw0 | 2015-05-08 | 1822
